@@ -448,13 +448,13 @@
       const f2 = Math.max(minWn, Math.min(maxWn, 1500));
       if (f1 > f2) {
         svgEl('rect', { x: xOf(f1), y: padT, width: xOf(f2) - xOf(f1), height: pH, class: 'dqi-reg-func' }, svg);
-        svgEl('text', { x: (xOf(f1) + xOf(f2)) / 2, y: padT + 14, 'text-anchor': 'middle', class: 'dqi-reg-tx' }, svg, 'منطقة المجموعات الوظيفية');
+        svgEl('text', { x: (xOf(f1) + xOf(f2)) / 2, y: padT - 6, 'text-anchor': 'middle', class: 'dqi-reg-tx' }, svg, 'منطقة المجموعات الوظيفية');
       }
       const p1 = Math.max(minWn, Math.min(maxWn, 1500));
       const p2 = Math.max(minWn, Math.min(maxWn, 500));
       if (p1 > p2) {
         svgEl('rect', { x: xOf(p1), y: padT, width: xOf(p2) - xOf(p1), height: pH, class: 'dqi-reg-fp' }, svg);
-        svgEl('text', { x: (xOf(p1) + xOf(p2)) / 2, y: padT + 14, 'text-anchor': 'middle', class: 'dqi-reg-tx' }, svg, 'منطقة البصمة');
+        svgEl('text', { x: (xOf(p1) + xOf(p2)) / 2, y: padT - 6, 'text-anchor': 'middle', class: 'dqi-reg-tx' }, svg, 'منطقة البصمة');
       }
     }
 
@@ -480,7 +480,7 @@
     }
 
     // Axes labels
-    svgEl('text', { x: padL + pW / 2, y: H - 6, 'text-anchor': 'middle', class: 'dqi-ax-lbl' }, svg, 'الرقم الموجي (cm⁻¹)');
+    svgEl('text', { x: padL + pW / 2, y: H - 6, 'text-anchor': 'middle', direction: 'rtl', 'unicode-bidi': 'plaintext', class: 'dqi-ax-lbl' }, svg, 'الرقم الموجي (\u2066cm⁻¹\u2069)');
     svgEl('text', { x: 14, y: padT + pH / 2, 'text-anchor': 'middle', transform: `rotate(-90 14 ${padT + pH / 2})`, class: 'dqi-ax-lbl' }, svg, '% النفاذية');
 
     // Curves
