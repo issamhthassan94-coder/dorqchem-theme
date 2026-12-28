@@ -272,10 +272,18 @@
   ];
 
   // Utility helpers
+  const bidi = (t) => {
+    const s = String(t);
+    if (!/[\u0600-\u06ff]/.test(s)) return '\u2066' + s + '\u2069';
+    return s.replace(/[A-Za-z0-9\u2013\u2212\u207a\u207b\u2080-\u2089\u00b2\u00b3\u00b9\u2261\u2190\u2192=()+/\-]+(?:\s+[A-Za-z0-9\u2013\u2212\u207a\u207b\u2080-\u2089\u00b2\u00b3\u00b9\u2261\u2190\u2192=()+/\-]+)*/g, (m) => {
+      if (!/[A-Za-z0-9]/.test(m)) return m;
+      return '\u2066' + m + '\u2069';
+    });
+  };
   const el = (tag, cls, parent, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
+    if (text !== undefined) n.textContent = bidi(text);
     if (parent) parent.appendChild(n);
     return n;
   };
@@ -504,7 +512,7 @@
           render();
         });
 
-        const label = hideNames ? `~${p.wn} cm⁻¹` : `${p.wn} — ${p.lbl}`;
+        const label = hideNames ? `~${p.wn} cm⁻¹` : `\u2066${p.wn} cm⁻¹ · ${p.lbl}\u2069`;
         const cb = el('button', 'dqi-chip' + (isSel ? ' dqi-on' : ''), chipRow, label);
         cb.type = 'button';
         cb.addEventListener('click', () => {
