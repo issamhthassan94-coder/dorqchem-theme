@@ -232,7 +232,7 @@ html.lgT #periodic-post-content {
 #periodic-post-content .dq-legend-row span.k { font-weight: 700; }
 
 /* Periodic Grid */
-#periodic-post-content .dorq-wrapper { width: 100%; border-radius: var(--radius); border: 1px solid var(--dq-border-soft); background: var(--dq-surface); box-shadow: var(--dq-shadow); direction: rtl; overflow: hidden; }
+#periodic-post-content .dorq-wrapper { position: relative; z-index: 1; isolation: isolate; width: 100%; border-radius: var(--radius); border: 1px solid var(--dq-border-soft); background: var(--dq-surface); box-shadow: var(--dq-shadow); direction: rtl; overflow: hidden; }
 #periodic-post-content .dorq-grid-scroll { overflow-x: auto; direction: ltr; padding: 10px 8px; -webkit-overflow-scrolling: touch; }
 #periodic-post-content .dorq-grid {
   display: grid;
@@ -309,7 +309,7 @@ html.lgT #periodic-post-content {
 /* Legend & Footer */
 #periodic-post-content .dorq-legend { padding: 15px; width: 100%; direction: rtl; border-top: 1px solid var(--dq-border-soft); }
 #periodic-post-content .dorq-legend h3 { margin-top: 0; font-size: 1.05rem; }
-#periodic-post-content .legend-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); text-align: right; }
+#periodic-post-content .legend-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); text-align: right; }
 #periodic-post-content .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; cursor: pointer; padding: 6px 8px; border-radius: 8px; transition: background 0.15s; border: 1px solid transparent; background: transparent; color: var(--dq-text); font-family: inherit; text-align: right; width: 100%; }
 #periodic-post-content .legend-item:hover { background: var(--dq-surface-soft); border-color: var(--dq-border-soft); }
 #periodic-post-content .legend-color { width: 20px; height: 20px; border-radius: 5px; flex-shrink: 0; border: 1px solid rgba(128, 128, 128, 0.25); }
@@ -511,6 +511,8 @@ html.drK #periodic-post-content .dq-spin-dn { color: #f87171; }
   #periodic-post-content .filter-btn, #periodic-post-content .display-btn, #periodic-post-content .tool-btn { font-size: 0.7rem; padding: 6px 10px; }
   #periodic-post-content .prop-grid { grid-template-columns: 1fr; }
   #periodic-post-content .dq-toc-grid { grid-template-columns: 1fr; }
+  #periodic-post-content .legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+  #periodic-post-content .legend-item { padding: 5px 6px; font-size: 0.78rem; gap: 6px; }
 }
 @media (max-width: 520px) {
   #periodic-post-content .compare-grid { grid-template-columns: 1fr; }
