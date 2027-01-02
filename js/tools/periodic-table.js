@@ -626,6 +626,18 @@
         return btn;
     }
 
+    // أنظمة ترقيم المجموعات: الحديث (IUPAC 1-18)، الأمريكي (CAS)، والأوروبي (IUPAC القديم)
+    const GROUP_CAS = {
+        1:'IA', 2:'IIA', 3:'IIIB', 4:'IVB', 5:'VB', 6:'VIB', 7:'VIIB',
+        8:'VIIIB', 9:'VIIIB', 10:'VIIIB', 11:'IB', 12:'IIB',
+        13:'IIIA', 14:'IVA', 15:'VA', 16:'VIA', 17:'VIIA', 18:'VIIIA'
+    };
+    const GROUP_OLD_IUPAC = {
+        1:'IA', 2:'IIA', 3:'IIIA', 4:'IVA', 5:'VA', 6:'VIA', 7:'VIIA',
+        8:'VIIIA', 9:'VIIIA', 10:'VIIIA', 11:'IB', 12:'IIB',
+        13:'IIIB', 14:'IVB', 15:'VB', 16:'VIB', 17:'VIIB', 18:'0'
+    };
+
     function buildPeriodicTable() {
         grid.innerHTML = '';
         allElementDivs = [];
@@ -633,14 +645,21 @@
         const byPos = {};
         Object.entries(mainPositions).forEach(([z, p]) => { byPos[p.row + '_' + p.col] = Number(z); });
 
-        // Header row (groups 1..18)
+        // Header row (groups 1..18 + CAS + Old IUPAC)
         for (let col = 1; col <= 19; col++) {
             const c = document.createElement('div');
             if (col === 1) {
-                c.className = 'grid-corner';
+                c.className = 'grid-corner grid-corner-legend';
+                c.title = 'السطر 1: IUPAC الحديث | السطر 2: CAS الأمريكي | السطر 3: الأوروبي القديم';
+                c.innerHTML = '<span class="g-leg-m">IUPAC</span><span class="g-leg-cas">CAS</span><span class="g-leg-eu">أوروبي</span>';
             } else {
+                const g = col - 1;
+                const cas = GROUP_CAS[g] || '';
+                const eu = GROUP_OLD_IUPAC[g] || '';
                 c.className = 'group-label';
-                c.textContent = String(col - 1);
+                c.title = `المجموعة ${g} | الأمريكي (CAS): ${cas} | الأوروبي القديم: ${eu}`;
+                c.setAttribute('aria-label', `المجموعة ${g}، الأمريكي ${cas}، الأوروبي القديم ${eu}`);
+                c.innerHTML = `<span class="g-modern">${g}</span><span class="g-cas">${cas}</span><span class="g-eu">${eu}</span>`;
             }
             grid.appendChild(c);
         }
@@ -973,7 +992,7 @@
                 <div class="prop-card">
                     <h3>📌 معلومات ومراجع</h3>
                     <ul>
-                        <li><strong>المجموعة:</strong> <span class="ltr-val">${el.groupModern} (${escapeHTML(el.groupClassic)})</span></li>
+                        <li><strong>المجموعة:</strong> <span class="ltr-val">${el.groupModern} (CAS: ${escapeHTML(el.groupClassic)} · أوروبي: ${escapeHTML(GROUP_OLD_IUPAC[el.groupModern] || '—')})</span></li>
                         <li><strong>الدورة:</strong> ${el.period}</li>
                         <li><strong>التصنيف:</strong> ${escapeHTML(el.classificationAr)}</li>
                         <li><strong>سنة الاكتشاف:</strong> ${escapeHTML(el.discoveryYear)}</li>
@@ -1137,7 +1156,7 @@
             `المغناطيسية: ${el.magneticOrdering}`,
             `النظائر المستقرة: ${el.stableIsotopes}`,
             `التفاعلية: ${el.reactivity}`,
-            `المجموعة: ${el.groupModern} (${el.groupClassic})`,
+            `المجموعة: ${el.groupModern} (CAS: ${el.groupClassic} | أوروبي: ${GROUP_OLD_IUPAC[el.groupModern] || '—'})`,
             `الدورة: ${el.period}`,
             `التصنيف: ${el.classificationAr}`,
             `سنة الاكتشاف: ${el.discoveryYear}`
